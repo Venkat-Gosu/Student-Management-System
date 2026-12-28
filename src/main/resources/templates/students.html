@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('Students','students',~{::main})}">
+<body><main>
+<form class="d-flex gap-2 mb-3 flex-wrap" th:action="@{/students}" method="get">
+  <input class="form-control search" name="q" th:value="${q}" placeholder="Name or roll number">
+  <button class="btn btn-primary">Search</button><a class="btn btn-light" th:href="@{/students}">Clear</a>
+  <a class="btn btn-success ms-auto" th:href="@{/students/new}">Add student</a>
+</form>
+<div class="panel table-responsive"><table class="table align-middle">
+  <thead><tr><th>ID</th><th>Roll no.</th><th>Name</th><th>Department</th><th>Course</th><th>Year</th><th>Actions</th></tr></thead>
+  <tbody><tr th:each="s : ${students}">
+    <td th:text="${s.id}"></td><td th:text="${s.rollNumber}"></td><td th:text="${s.fullName}"></td><td th:text="${s.department}"></td><td th:text="${s.course}"></td><td th:text="${s.yearOfStudy}"></td>
+    <td class="text-nowrap"><a class="btn btn-sm btn-outline-primary" th:href="@{/students/{id}(id=${s.id})}">View</a>
+      <a class="btn btn-sm btn-outline-secondary" th:href="@{/students/{id}/edit(id=${s.id})}">Edit</a>
+      <form class="d-inline" th:action="@{/students/{id}/delete(id=${s.id})}" method="post" data-confirm="Delete this student and their marks?"><button class="btn btn-sm btn-outline-danger">Delete</button></form></td>
+  </tr><tr th:if="${students.empty}"><td colspan="7">No students found. Clear the search or add a student.</td></tr></tbody>
+</table></div>
+</main></body></html>

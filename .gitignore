@@ -1,0 +1,19 @@
+# Maven build files
+target/
+
+# IntelliJ IDEA files
+.idea/
+*.iml
+
+# Eclipse files
+.classpath
+.project
+.settings/
+
+# Environment and secret files
+.env
+application-local.properties
+
+# Operating system files
+.DS_Store
+Thumbs.db

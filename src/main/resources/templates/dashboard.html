@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('Dashboard','home',~{::main})}">
+<body><main>
+<div class="stats">
+  <div class="panel"><b th:text="${total}">0</b>Total students</div>
+  <div class="panel"><b th:text="${departments}">0</b>Departments</div>
+  <div class="panel"><b th:text="${courses}">0</b>Courses</div>
+  <div class="panel"><b th:text="${#numbers.formatDecimal(gpa,1,2)}">0</b>Average GPA (out of 10)</div>
+</div>
+<div class="row g-3 my-1">
+  <div class="col-lg-7"><div class="panel"><h2>Students by department</h2><canvas id="dept"></canvas></div></div>
+  <div class="col-lg-5"><div class="panel"><h2>Students by year</h2><canvas id="year"></canvas></div></div>
+</div>
+<div class="panel mt-3"><h2>Recent registrations</h2><div class="table-responsive"><table class="table">
+  <tr th:each="s : ${recent}"><td th:text="${s.rollNumber}"></td><td><a th:href="@{/students/{id}(id=${s.id})}" th:text="${s.fullName}"></a></td>
+  <td th:text="${s.department}"></td><td th:text="${#temporals.format(s.createdAt,'dd MMM yyyy')}"></td></tr>
+</table></div></div>
+<script th:inline="javascript">window.charts = { dept: /*[[${byDept}]]*/ {}, year: /*[[${byYear}]]*/ {} };</script>
+</main></body></html>

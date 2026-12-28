@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('Student profile','students',~{::main})}">
+<body><main>
+<div class="panel mb-3"><h2 th:text="${student.fullName}"></h2>
+  <dl class="row" th:object="${student}">
+    <th:block th:each="f : ${ {{'Student ID', student.id}, {'Roll number', student.rollNumber}, {'Email', student.email}, {'Phone', student.phone}, {'Gender', student.gender}, {'Date of birth', student.dob}, {'Department', student.department}, {'Course', student.course}, {'Year', student.yearOfStudy}, {'Address', student.address}} }">
+      <dt class="col-sm-3" th:text="${f[0]}"></dt><dd class="col-sm-9" th:text="${f[1]}"></dd></th:block>
+  </dl>
+  <a class="btn btn-outline-secondary" th:href="@{/students/{id}/edit(id=${student.id})}">Edit</a>
+</div>
+<div class="panel"><h2>Academic performance</h2>
+  <p>Total <strong th:text="|${perf.total()} / ${perf.max()}|"></strong>, percentage <strong th:text="|${#numbers.formatDecimal(perf.percentage(),1,2)}%|"></strong>, GPA <strong th:text="${#numbers.formatDecimal(perf.gpa(),1,2)}"></strong></p>
+  <div class="table-responsive"><table class="table"><tr><th>Subject</th><th>Credits</th><th>Marks</th><th>Grade points</th></tr>
+    <tr th:each="m : ${perf.marks()}"><td th:text="${m.subject.name}"></td><td th:text="${m.subject.credits}"></td><td th:text="${m.score}"></td><td th:text="${m.gradePoint()}"></td></tr></table></div>
+  <form class="row g-2" th:action="@{/students/{id}/marks(id=${student.id})}" method="post">
+    <div class="col-sm-6"><select class="form-select" name="subjectId" required><option value="">Choose subject</option><option th:each="s : ${subjects}" th:value="${s.id}" th:text="${s.name}"></option></select></div>
+    <div class="col-sm-3"><input class="form-control" name="score" type="number" min="0" max="100" placeholder="Marks out of 100" required></div>
+    <div class="col-sm-3"><button class="btn btn-primary w-100">Save marks</button></div>
+  </form>
+</div>
+</main></body></html>

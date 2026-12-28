@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('Subjects','subjects',~{::main})}">
+<body><main>
+<form class="panel mb-3" th:action="@{/subjects}" th:object="${subject}" method="post">
+  <div class="alert alert-danger" th:if="${#fields.hasErrors('*')}"><div th:each="e : ${#fields.detailedErrors()}" th:text="${e.fieldName + ': ' + e.message}"></div></div>
+  <input type="hidden" th:field="*{id}">
+  <div class="row g-2">
+    <div class="col-md-3"><input class="form-control" th:field="*{code}" placeholder="Code" required></div>
+    <div class="col-md-5"><input class="form-control" th:field="*{name}" placeholder="Subject name" required></div>
+    <div class="col-md-2"><input class="form-control" th:field="*{credits}" type="number" min="1" max="10" placeholder="Credits" required></div>
+    <div class="col-md-2"><button class="btn btn-primary w-100">Save subject</button></div>
+  </div>
+</form>
+<div class="panel table-responsive"><table class="table align-middle"><tr><th>Code</th><th>Name</th><th>Credits</th><th>Actions</th></tr>
+  <tr th:each="s : ${subjects}"><td th:text="${s.code}"></td><td th:text="${s.name}"></td><td th:text="${s.credits}"></td>
+    <td class="text-nowrap"><a class="btn btn-sm btn-outline-secondary" th:href="@{/subjects(edit=${s.id})}">Edit</a>
+      <form class="d-inline" th:action="@{/subjects/{id}/delete(id=${s.id})}" method="post" data-confirm="Delete this subject and all its marks?"><button class="btn btn-sm btn-outline-danger">Delete</button></form></td></tr>
+</table></div>
+</main></body></html>

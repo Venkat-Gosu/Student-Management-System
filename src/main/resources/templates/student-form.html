@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page(${student.id == null} ? 'Add student' : 'Edit student','new',~{::main})}">
+<body><main>
+<form class="panel" th:action="@{/students/save}" th:object="${student}" method="post">
+  <div class="alert alert-danger" th:if="${#fields.hasErrors('*')}"><div th:each="e : ${#fields.detailedErrors()}" th:text="${e.fieldName + ': ' + e.message}"></div></div>
+  <input type="hidden" th:field="*{id}">
+  <div class="row g-3">
+  <div class="col-md-6"><label class="form-label">Roll number</label><input class="form-control" type="text" th:field="*{rollNumber}" required maxlength="20"></div>
+  <div class="col-md-6"><label class="form-label">Full name</label><input class="form-control" type="text" th:field="*{fullName}" required maxlength="80"></div>
+  <div class="col-md-6"><label class="form-label">Email</label><input class="form-control" type="email" th:field="*{email}" required ></div>
+  <div class="col-md-6"><label class="form-label">Phone (10 digits)</label><input class="form-control" type="tel" th:field="*{phone}" required pattern="[0-9]{10}"></div>
+  <div class="col-md-6"><label class="form-label">Gender</label><select class="form-select" th:field="*{gender}" required><option value="">Select</option><option value = "Female">Female</option><option value = "Male">Male</option><option value = "Other">Other</option></select></div>
+  <div class="col-md-6"><label class="form-label">Date of birth</label><input class="form-control" type="date" th:field="*{dob}" required ></div>
+  <div class="col-md-6"><label class="form-label">Department</label><input class="form-control" type="text" th:field="*{department}" required ></div>
+  <div class="col-md-6"><label class="form-label">Course</label><input class="form-control" type="text" th:field="*{course}" required ></div>
+  <div class="col-md-6"><label class="form-label">Year of study</label><input class="form-control" type="number" th:field="*{yearOfStudy}" required min="1" max="5"></div>
+  <div class="col-12"><label class="form-label">Address</label><textarea class="form-control" th:field="*{address}" maxlength="255" required></textarea></div>
+  </div>
+  <button class="btn btn-primary mt-3">Save student</button> <a class="btn btn-light mt-3" th:href="@{/students}">Cancel</a>
+</form>
+</main></body></html>
